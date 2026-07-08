@@ -1,0 +1,42 @@
+package com.example.demo.controller;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import com.example.demo.dto.SessionResultRequestDto;
+import com.example.demo.entity.ActivitySession;
+import com.example.demo.service.TrainingExecutionService;
+
+@RestController
+@RequestMapping("/api/sessions")
+@CrossOrigin(origins = "*")
+public class SessionController {
+
+    private final TrainingExecutionService service;
+
+    public SessionController(TrainingExecutionService service) {
+        this.service = service;
+    }
+
+    // Submit Session Result
+    @PostMapping("/submit")
+    @PreAuthorize("hasRole('TRAINEE')")
+    public ResponseEntity<String> submitResult(@RequestBody SessionResultRequestDto request) {
+
+        service.submitSessionResult(request);
+
+        return ResponseEntity.ok("Result submitted successfully.");
+    }
+
+    // Session History
+    @GetMapping("/history")
+    @PreAuthorize("hasRole('TRAINEE')")
+    public ResponseEntity<Page<ActivitySession>> getHistory(Pageable pageable) {
+
+        return ResponseEntity.ok(service.getHistory(pageable));
+    }
+
+}
