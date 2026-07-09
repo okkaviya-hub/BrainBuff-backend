@@ -24,10 +24,12 @@ public class TrainingExecutionService {
 
         ActivitySession session = new ActivitySession();
 
+        session.setTraineeId(request.getTraineeId());
         session.setExerciseId(request.getExerciseId());
         session.setRawScore(request.getRawScore());
         session.setCompletionTimeMs(request.getCompletionTimeMs());
         session.setAccuracyRate(request.getAccuracyRate());
+        session.setStatus("COMPLETED");
         session.setTimestamp(LocalDateTime.now());
 
         repository.save(session);
@@ -35,7 +37,9 @@ public class TrainingExecutionService {
 
     // Get Session History
     public Page<ActivitySession> getHistory(Pageable pageable) {
+
         return repository.findAll(pageable);
+
     }
 
 }

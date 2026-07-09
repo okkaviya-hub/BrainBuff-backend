@@ -29,10 +29,11 @@ public class CustomUserDetailService implements UserDetailsService {
                         new UsernameNotFoundException("User not found"));
 
         return new User(
-                user.getUsername(),
-                user.getPassword(),
-                Collections.singletonList(
-                        new SimpleGrantedAuthority(user.getRole()))
-        );
+    user.getUsername(),
+    user.getPassword(),
+    Collections.singletonList(
+        new SimpleGrantedAuthority("ROLE_" + user.getRole())
+    )
+);
     }
 }

@@ -11,6 +11,8 @@ import lombok.Setter;
 @AllArgsConstructor
 public class SessionResultRequestDto {
 
+    private Long traineeId;
+
     private Long exerciseId;
 
     private Integer rawScore;

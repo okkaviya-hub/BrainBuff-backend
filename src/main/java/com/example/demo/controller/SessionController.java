@@ -23,8 +23,10 @@ public class SessionController {
 
     // Submit Session Result
     @PostMapping("/submit")
-    @PreAuthorize("hasRole('TRAINEE')")
+    @PreAuthorize("hasAnyRole('TRAINEE','SYSTEM_ARCHITECT','NEURO_COACH')")
     public ResponseEntity<String> submitResult(@RequestBody SessionResultRequestDto request) {
+
+        System.out.println("Submit Session API Called");
 
         service.submitSessionResult(request);
 
@@ -33,10 +35,11 @@ public class SessionController {
 
     // Session History
     @GetMapping("/history")
-    @PreAuthorize("hasRole('TRAINEE')")
+    @PreAuthorize("hasAnyRole('TRAINEE','SYSTEM_ARCHITECT','NEURO_COACH')")
     public ResponseEntity<Page<ActivitySession>> getHistory(Pageable pageable) {
+
+        System.out.println("History API Called");
 
         return ResponseEntity.ok(service.getHistory(pageable));
     }
-
 }
