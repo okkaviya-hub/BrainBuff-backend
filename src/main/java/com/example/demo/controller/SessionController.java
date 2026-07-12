@@ -6,8 +6,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import com.example.demo.dto.SessionHistoryDto;
 import com.example.demo.dto.SessionResultRequestDto;
-import com.example.demo.entity.ActivitySession;
 import com.example.demo.service.TrainingExecutionService;
 
 @RestController
@@ -36,7 +36,7 @@ public class SessionController {
     // Session History
     @GetMapping("/history")
     @PreAuthorize("hasAnyRole('TRAINEE','SYSTEM_ARCHITECT','NEURO_COACH')")
-    public ResponseEntity<Page<ActivitySession>> getHistory(Pageable pageable) {
+    public ResponseEntity<Page<SessionHistoryDto>> getHistory(Pageable pageable) {
 
         System.out.println("History API Called");
 

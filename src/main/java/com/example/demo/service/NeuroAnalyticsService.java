@@ -19,7 +19,7 @@ public class NeuroAnalyticsService {
     // Update Trainee Metrics
     public void updateTraineeMetrics(Long traineeId) {
 
-        NeuroMetric metric = repository.findById(traineeId).orElse(null);
+        NeuroMetric metric = repository.findByTraineeId(traineeId).orElse(null);
 
         if (metric != null) {
             metric.setLastUpdated(LocalDateTime.now());
@@ -29,7 +29,9 @@ public class NeuroAnalyticsService {
 
     // Get Trainee Metrics
     public NeuroMetric getMetrics(Long traineeId) {
-        return repository.findById(traineeId).orElse(null);
+
+        return repository.findByTraineeId(traineeId).orElse(null);
+
     }
 
 }

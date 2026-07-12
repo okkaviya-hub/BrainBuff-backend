@@ -26,7 +26,7 @@ public class ActivitySession {
 
     @Column(name = "exercise_id", nullable = false)
     private Long exerciseId;
-
+    
     @Column(nullable = false)
     private Integer rawScore;
 

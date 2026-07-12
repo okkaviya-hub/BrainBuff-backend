@@ -29,7 +29,7 @@ public class ProgramController {
 
     // CREATE PROGRAM
     @PostMapping
-    @PreAuthorize("hasRole('NEURO_COACH')")
+    @PreAuthorize("hasAnyRole('SYSTEM_ARCHITECT','NEURO_COACH')")
     public ResponseEntity<Void> createProgram(@RequestBody ProgramRequestDto request) {
 
         service.createProgram(request);
@@ -52,7 +52,7 @@ public class ProgramController {
 
     // UPDATE PROGRAM
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('NEURO_COACH')")
+    @PreAuthorize("hasAnyRole('SYSTEM_ARCHITECT','NEURO_COACH')")
     public ResponseEntity<Void> updateProgram(
             @PathVariable Long id,
             @RequestBody ProgramRequestDto request) {
@@ -64,7 +64,7 @@ public class ProgramController {
 
     // DELETE PROGRAM
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('NEURO_COACH')")
+    @PreAuthorize("hasAnyRole('SYSTEM_ARCHITECT','NEURO_COACH')")
     public ResponseEntity<String> deleteProgram(@PathVariable Long id) {
 
         service.deleteProgram(id);
